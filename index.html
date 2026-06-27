@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>mystic_moo — Roblox Lua/Luau Scripter & Game Systems Developer</title>
+<meta name="description" content="mystic_moo — Professional Roblox Scripter specializing in Lua/Luau. Game systems, combat, inventories, data saving, round systems, and full gameplay loops.">
+<meta name="keywords" content="Roblox, Lua, Luau, Scripter, Game Developer, mystic_moo, Roblox Studio, Game Systems">
+<meta name="author" content="mystic_moo">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#07080F">
+
+<meta property="og:title" content="mystic_moo — Roblox Lua/Luau Scripter">
+<meta property="og:description" content="Professional Roblox game systems developer. Combat, inventories, data saving, and more.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="mystic_moo — Roblox Scripter">
+<meta name="twitter:description" content="Professional Roblox game systems developer.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════ RESET ═══════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07080F;
+  --s1:#0D0E1C;
+  --s2:#121326;
+  --b1:#191A32;
+  --b2:#22244A;
+  --red:#FF2E52;
+  --red-g:rgba(255,46,82,0.22);
+  --red-gs:rgba(255,46,82,0.08);
+  --red-d:rgba(255,46,82,0.06);
+  --cyan:#07E0FF;
+  --cyan-g:rgba(7,224,255,0.15);
+  --cyan-d:rgba(7,224,255,0.06);
+  --purple:#B97CF8;
+  --purple-g:rgba(185,124,248,0.15);
+  --gold:#FFC107;
+  --gold-g:rgba(255,193,7,0.15);
+  --green:#27C93F;
+  --text:#EDF0FF;
+  --muted:#7E82A8;
+  --dim:#2E3060;
+  --display:'Space Grotesk',sans-serif;
+  --body:'Inter',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px}
+::selection{background:var(--red);color:#fff}
+
+/* ═══════════════ ANIMATED BG GRADIENT ═══════════════ */
+@keyframes bgShift{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+
+/* ═══════════════ GLOW PULSE ═══════════════ */
+@keyframes glowPulse{
+  0%,100%{box-shadow:0 0 20px rgba(255,46,82,0.15),0 0 60px rgba(255,46,82,0.05)}
+  50%{box-shadow:0 0 40px rgba(255,46,82,0.3),0 0 80px rgba(255,46,82,0.12)}
+}
+@keyframes glowPulseCyan{
+  0%,100%{box-shadow:0 0 20px rgba(7,224,255,0.1),0 0 60px rgba(7,224,255,0.03)}
+  50%{box-shadow:0 0 40px rgba(7,224,255,0.22),0 0 80px rgba(7,224,255,0.08)}
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+@keyframes floatSlow{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-18px) rotate(2deg)}
+}
+@keyframes shimmer{
+  0%{background-position:-200% 0}
+  100%{background-position:200% 0}
+}
+@keyframes borderGlow{
+  0%,100%{border-color:rgba(255,46,82,0.2)}
+  50%{border-color:rgba(255,46,82,0.5)}
+}
+@keyframes borderGlowCyan{
+  0%,100%{border-color:rgba(7,224,255,0.15)}
+  50%{border-color:rgba(7,224,255,0.45)}
+}
+@keyframes rotateGlow{
+  0%{transform:rotate(0deg)}
+  100%{transform:rotate(360deg)}
+}
+@keyframes pulseScale{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+}
+@keyframes wave{
+  0%,100%{transform:translateY(0)}
+  25%{transform:translateY(-5px)}
+  75%{transform:translateY(5px)}
+}
+@keyframes gradientMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+@keyframes typing{
+  from{width:0}
+  to{width:100%}
+}
+@keyframes blinkCursor{
+  0%,100%{border-color:transparent}
+  50%{border-color:var(--red)}
+}
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeInScale{
+  from{opacity:0;transform:scale(0.9)}
+  to{opacity:1;transform:scale(1)}
+}
+@keyframes orbit{
+  0%{transform:rotate(0deg) translateX(80px) rotate(0deg)}
+  100%{transform:rotate(360deg) translateX(80px) rotate(-360deg)}
+}
+@keyframes particleGlow{
+  0%,100%{opacity:0.3;box-shadow:0 0 4px var(--red)}
+  50%{opacity:1;box-shadow:0 0 12px var(--red),0 0 24px var(--red)}
+}
+
+/* ═══════════════ NAV ═══════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:62px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;
+  backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
+  background:rgba(7,8,15,0.75);
+  border-bottom:1px solid var(--b1);
+  transition:all .4s ease
+}
+.nav-brand{
+  font-family:var(--display);font-weight:800;font-size:1.15rem;
+  color:var(--text);text-decoration:none;letter-spacing:-.02em;
+  position:relative;overflow:hidden
+}
+.nav-brand::after{
+  content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;
+  background:linear-gradient(90deg,var(--red),var(--cyan));
+  transition:width .4s ease
+}
+.nav-brand:hover::after{width:100%}
+.nav-brand b{
+  background:linear-gradient(120deg,var(--red),var(--cyan),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  font-weight:800;
+  background-size:200% 200%;
+  animation:gradientMove 4s ease infinite
+}
+nav ul{list-style:none;display:flex;gap:2.25rem;align-items:center}
+nav ul a{
+  font-size:.875rem;font-weight:500;color:var(--muted);
+  text-decoration:none;letter-spacing:.01em;transition:all .3s ease;
+  position:relative
+}
+nav ul a::after{
+  content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;
+  background:var(--red);transition:width .3s ease;border-radius:1px
+}
+nav ul a:hover{color:var(--text)}
+nav ul a:hover::after{width:100%}
+.nav-cta{
+  background:#5865F2!important;color:#fff!important;
+  padding:.45rem 1.1rem!important;border-radius:6px!important;
+  font-weight:700!important;transition:all .3s ease!important;
+  position:relative;overflow:hidden
+}
+.nav-cta::after{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);
+  transition:left .5s ease
+}
+.nav-cta:hover{background:#4752C4!important;transform:translateY(-2px)!important;color:#fff!important;box-shadow:0 8px 25px rgba(88,101,242,0.4)!important}
+.nav-cta:hover::after{left:100%}
+
+/* ═══════════════ HERO ═══════════════ */
+#hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+#hc{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hgrid{
+  position:absolute;inset:0;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px);
+  background-size:64px 64px
+}
+.hvign{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 60% 50%,transparent 20%,var(--bg) 85%)}
+.hero-wrap{
+  position:relative;z-index:2;width:100%;max-width:1280px;
+  margin:0 auto;padding:5rem 3rem 3rem;
+  display:grid;grid-template-columns:1.15fr 0.85fr;gap:5rem;align-items:center
+}
+.hbadge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,46,82,.07);border:1px solid rgba(255,46,82,0.35);
+  border-radius:100px;padding:.32rem .85rem .32rem .55rem;
+  font-size:.73rem;font-weight:700;color:var(--red);
+  letter-spacing:.07em;text-transform:uppercase;margin-bottom:1.6rem;
+  animation:glowPulse 3s ease-in-out infinite, fadeInUp 0.8s ease forwards;
+  animation-delay:0s,0.2s;
+  opacity:0
+}
+.pdot{
+  width:7px;height:7px;background:var(--red);border-radius:50%;
+  animation:particleGlow 2s ease-in-out infinite
+}
+@keyframes pd{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,46,82,.5)}50%{opacity:.6;box-shadow:0 0 0 5px rgba(255,46,82,0)}}
+.hero-h1{
+  font-family:var(--display);font-size:clamp(2.9rem,4.5vw,5.2rem);
+  font-weight:800;line-height:1.01;letter-spacing:-.04em;margin-bottom:1.4rem;
+  animation:fadeInUp 0.8s ease forwards;animation-delay:0.4s;opacity:0
+}
+.hero-h1 .grd{
+  background:linear-gradient(120deg,var(--red) 0%,#FF6A85 30%,var(--cyan) 65%,var(--purple) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  background-size:200% auto;
+  animation:gradientMove 5s ease infinite
+}
+.hero-p{
+  font-size:1.05rem;color:var(--muted);line-height:1.78;max-width:500px;margin-bottom:2.4rem;
+  animation:fadeInUp 0.8s ease forwards;animation-delay:0.6s;opacity:0
+}
+.hbtns{
+  display:flex;gap:.875rem;flex-wrap:wrap;
+  animation:fadeInUp 0.8s ease forwards;animation-delay:0.8s;opacity:0
+}
+.btn-r{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--red);color:#fff;
+  padding:.85rem 1.8rem;border-radius:8px;
+  font-weight:700;font-size:.9rem;text-decoration:none;
+  transition:all .3s ease;
+  box-shadow:0 4px 28px var(--red-g);
+  position:relative;overflow:hidden
+}
+.btn-r::before{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);
+  transition:left .5s ease
+}
+.btn-r:hover{filter:brightness(1.15);transform:translateY(-3px);box-shadow:0 12px 40px var(--red-g),0 0 60px rgba(255,46,82,0.2)}
+.btn-r:hover::before{left:100%}
+.btn-gh{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:transparent;color:var(--text);
+  padding:.85rem 1.8rem;border-radius:8px;
+  font-weight:600;font-size:.9rem;text-decoration:none;
+  border:1px solid var(--b2);transition:all .3s ease;
+  position:relative;overflow:hidden
+}
+.btn-gh:hover{
+  border-color:var(--cyan);background:rgba(7,224,255,.06);
+  box-shadow:0 0 20px rgba(7,224,255,.1);transform:translateY(-3px)
+}
+
+/* ═══════════════ TERMINAL ═══════════════ */
+.term{
+  background:var(--s1);border:1px solid var(--b1);border-radius:14px;overflow:hidden;
+  box-shadow:0 40px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.04),0 0 40px rgba(255,46,82,.06);
+  animation:glowPulse 4s ease-in-out infinite,floatSlow 8s ease-in-out infinite,fadeInScale 1s ease forwards;
+  animation-delay:0s,0s,0.5s;
+  opacity:0;
+  transition:box-shadow .4s ease,transform .4s ease
+}
+.term:hover{
+  box-shadow:0 50px 100px rgba(0,0,0,.7),0 0 60px rgba(255,46,82,.12);
+  transform:translateY(-5px)
+}
+.th{
+  background:var(--s2);padding:.875rem 1.25rem;
+  display:flex;align-items:center;gap:.55rem;border-bottom:1px solid var(--b1)
+}
+.td{width:12px;height:12px;border-radius:50%;transition:transform .3s ease}
+.td:hover{transform:scale(1.3)}
+.tdr{background:#FF5F56}.tdy{background:#FFBC2E}.tdg{background:#27C93F}
+.ttl{
+  font-family:var(--mono);font-size:.73rem;color:var(--muted);
+  flex:1;text-align:center;margin-left:.25rem
+}
+.tb{
+  padding:1.4rem 1.6rem;font-family:var(--mono);
+  font-size:.82rem;line-height:1.95;min-height:330px
+}
+.cl{display:block;white-space:pre}
+.ck{color:#FF7B72}.cf{color:#79C0FF}.cs{color:#A5D6FF}
+.cc{color:#384070}.cv{color:#FFA657}.cn{color:#79C0FF}.cp{color:#D2A8FF}
+.cur{
+  display:inline-block;width:8px;height:1.05em;
+  background:var(--cyan);vertical-align:text-bottom;
+  border-radius:1px;animation:bl 1.1s step-end infinite
+}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ═══════════════ SECTION SHELL ═══════════════ */
+.sw{width:100%}
+.si{max-width:1280px;margin:0 auto;padding:6rem 3rem}
+.sh{margin-bottom:3.5rem}
+.ey{
+  font-family:var(--mono);font-size:.72rem;color:var(--red);letter-spacing:.13em;text-transform:uppercase;margin-bottom:.7rem;display:block;
+  position:relative;display:inline-block
+}
+.ey::after{
+  content:'';position:absolute;bottom:-2px;left:0;width:100%;height:1px;
+  background:linear-gradient(90deg,var(--red),transparent)
+}
+.s2t{font-family:var(--display);font-size:clamp(2rem,3vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin-bottom:.8rem}
+.ssub{color:var(--muted);font-size:1rem;line-height:1.72;max-width:580px}
+
+/* ═══════════════ ABOUT ═══════════════ */
+.about-sw{border-top:1px solid var(--b1)}
+.about-g{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-vis{position:relative}
+.acard{
+  background:var(--s1);border:1px solid var(--b1);border-radius:16px;
+  aspect-ratio:4/5;max-height:480px;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;
+  position:relative;
+  transition:all .4s ease;
+  animation:borderGlow 4s ease-in-out infinite
+}
+.acard:hover{
+  border-color:rgba(255,46,82,0.4);
+  box-shadow:0 30px 60px rgba(0,0,0,.4),0 0 40px rgba(255,46,82,.1);
+  transform:translateY(-8px)
+}
+.acard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:55%;
+  background:linear-gradient(150deg,rgba(255,46,82,.09),rgba(7,224,255,.06))
+}
+.av-em{
+  font-size:7rem;position:relative;z-index:1;
+  filter:drop-shadow(0 16px 32px rgba(255,46,82,.3));
+  animation:float 6s ease-in-out infinite
+}
+.av-nm{
+  position:relative;z-index:1;font-family:var(--display);font-weight:700;font-size:1.3rem;letter-spacing:-.02em;
+  background:linear-gradient(120deg,var(--text),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+}
+.av-rl{position:relative;z-index:1;font-family:var(--mono);font-size:.72rem;color:var(--cyan);letter-spacing:.09em;text-transform:uppercase}
+.av-deco{
+  position:absolute;bottom:-14px;right:-14px;
+  background:var(--s2);border:1px solid var(--b2);border-radius:12px;
+  padding:.9rem 1.2rem;display:flex;gap:.7rem;align-items:center;
+  box-shadow:0 20px 50px rgba(0,0,0,.45);z-index:2;
+  animation:glowPulseCyan 3s ease-in-out infinite;
+  transition:transform .3s ease
+}
+.av-deco:hover{transform:scale(1.05)}
+.av-deco-ic{font-size:1.7rem}
+.av-deco-t{display:flex;flex-direction:column}
+.av-deco-l{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.av-deco-v{font-family:var(--display);font-weight:700;font-size:1rem;color:var(--gold)}
+.at h3{font-family:var(--display);font-size:1.55rem;font-weight:700;letter-spacing:-.02em;margin-bottom:1.2rem}
+.at p{color:var(--muted);line-height:1.82;font-size:.97rem;margin-bottom:1rem}
+.at p strong{color:var(--text)}
+.astats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.sbox{
+  background:var(--s1);border:1px solid var(--b1);border-radius:10px;
+  padding:1.1rem;text-align:center;transition:all .3s ease;
+  position:relative;overflow:hidden
+}
+.sbox::before{
+  content:'';position:absolute;top:0;left:0;width:100%;height:2px;
+  background:linear-gradient(90deg,var(--red),var(--cyan));
+  transform:translateX(-100%);transition:transform .4s ease
+}
+.sbox:hover{border-color:var(--red);transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.sbox:hover::before{transform:translateX(0)}
+.snum{
+  font-family:var(--display);font-size:1.8rem;font-weight:800;color:var(--red);display:block;letter-spacing:-.02em;
+  background:linear-gradient(120deg,var(--red),#FF6A85);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+}
+.slbl{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-top:.2rem;display:block}
+
+/* ═══════════════ SKILLS ═══════════════ */
+.skills-sw{
+  border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);
+  background:linear-gradient(180deg,var(--bg) 0%,rgba(255,46,82,.02) 50%,var(--bg) 100%)
+}
+.skills-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.skc{
+  background:var(--s1);border:1px solid var(--b1);border-radius:12px;
+  padding:1.75rem;transition:all .4s ease;position:relative;overflow:hidden
+}
+.skc::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--red),var(--cyan));
+  opacity:0;transition:opacity .3s
+}
+.skc::before{
+  content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:radial-gradient(circle,rgba(255,46,82,.04) 0%,transparent 60%);
+  opacity:0;transition:opacity .4s ease;pointer-events:none
+}
+.skc:hover{
+  border-color:var(--b2);transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.35),0 0 30px rgba(255,46,82,.08);
+}
+.skc:hover::after{opacity:1}
+.skc:hover::before{opacity:1}
+.sk-ic{font-size:2.2rem;margin-bottom:1rem;display:block;transition:transform .4s ease}
+.skc:hover .sk-ic{transform:scale(1.15) rotate(-5deg)}
+.sk-nm{font-family:var(--display);font-weight:700;font-size:1.05rem;margin-bottom:.45rem;letter-spacing:-.01em}
+.sk-ds{font-size:.82rem;color:var(--muted);line-height:1.62;margin-bottom:1.2rem}
+.sk-bw{display:flex;align-items:center;gap:.7rem}
+.sk-b{flex:1;height:3px;background:var(--b1);border-radius:2px;overflow:hidden}
+.sk-f{height:100%;background:linear-gradient(90deg,var(--red),var(--cyan));border-radius:2px;width:0;transition:width 1.3s cubic-bezier(.4,0,.2,1);position:relative}
+.sk-f::after{
+  content:'';position:absolute;right:0;top:-2px;width:6px;height:7px;
+  background:var(--cyan);border-radius:50%;box-shadow:0 0 8px var(--cyan);
+  opacity:0;transition:opacity .3s
+}
+.skc:hover .sk-f::after{opacity:1}
+.sk-p{font-family:var(--mono);font-size:.7rem;color:var(--cyan);min-width:2.4rem;text-align:right}
+
+/* ═══════════════ SKILL TIER SECTIONS ═══════════════ */
+.tier-sw{border-top:1px solid var(--b1)}
+.tier-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.tier-c{
+  background:var(--s1);border:1px solid var(--b1);border-radius:14px;
+  padding:2rem;transition:all .4s ease;position:relative;overflow:hidden
+}
+.tier-c::before{
+  content:'';position:absolute;top:0;left:0;width:100%;height:100%;
+  background:radial-gradient(circle at 50% 0%,rgba(255,46,82,.06),transparent 60%);
+  opacity:0;transition:opacity .4s ease;pointer-events:none
+}
+.tier-c:hover{
+  border-color:var(--b2);transform:translateY(-6px);
+  box-shadow:0 24px 48px rgba(0,0,0,.35),0 0 40px rgba(255,46,82,.06)
+}
+.tier-c:hover::before{opacity:1}
+.tier-hdr{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--b1)}
+.tier-icon{
+  width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;
+  transition:transform .4s ease
+}
+.tier-c:hover .tier-icon{transform:scale(1.1) rotate(-5deg)}
+.tier-bg .tier-icon{background:rgba(39,201,63,.1);border:1px solid rgba(39,201,63,.25)}
+.tier-bi .tier-icon{background:rgba(255,46,82,.1);border:1px solid rgba(255,46,82,.25)}
+.tier-ad .tier-icon{background:rgba(185,124,248,.1);border:1px solid rgba(185,124,248,.25)}
+.tier-tit{font-family:var(--display);font-weight:700;font-size:1.1rem;letter-spacing:-.01em}
+.tier-sub{font-size:.72rem;color:var(--muted);margin-top:.15rem}
+.tier-list{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.tier-list li{display:flex;align-items:center;gap:.6rem;font-size:.84rem;color:var(--muted);transition:all .2s ease}
+.tier-list li:hover{color:var(--text);transform:translateX(5px)}
+.tier-list li::before{content:'>';font-family:var(--mono);font-size:.7rem;color:var(--cyan);flex-shrink:0;transition:all .2s ease}
+.tier-bg .tier-list li::before{color:var(--green)}
+.tier-bi .tier-list li::before{color:var(--red)}
+.tier-ad .tier-list li::before{color:var(--purple)}
+.tier-list li:hover::before{transform:scale(1.3)}
+.tier-list li strong{color:var(--text);font-weight:600}
+
+/* ═══════════════ PROJECTS ═══════════════ */
+.proj-sw{border-top:1px solid var(--b1)}
+.proj-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.pcard{
+  background:var(--s1);border:1px solid var(--b1);border-radius:14px;
+  overflow:hidden;transition:all .4s ease;cursor:default;position:relative
+}
+.pcard::before{
+  content:'';position:absolute;top:0;left:0;width:100%;height:100%;
+  background:radial-gradient(circle at 50% 0%,rgba(255,46,82,.05),transparent 60%);
+  opacity:0;transition:opacity .4s ease;pointer-events:none;z-index:1
+}
+.pcard:hover{
+  border-color:rgba(255,46,82,.35);transform:translateY(-8px);
+  box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 40px rgba(255,46,82,.08)
+}
+.pcard:hover::before{opacity:1}
+.pthumb{height:210px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+
+/* SHOP THUMB */
+.ts{background:linear-gradient(150deg,#160930 0%,#2B1255 60%,#1A0B3C 100%)}
+.shop-ui{position:absolute;inset:.75rem;display:flex;flex-direction:column;gap:.45rem}
+.sh-hdr{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  border-radius:6px;padding:.38rem .7rem;
+  font-family:var(--display);font-size:.67rem;font-weight:700;
+  color:#DDD;letter-spacing:.09em;text-transform:uppercase;
+  display:flex;justify-content:space-between;align-items:center
+}
+.sh-coins{color:var(--gold);font-family:var(--mono);font-size:.63rem}
+.sh-items{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;flex:1}
+.sh-item{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+  border-radius:6px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:.38rem;gap:.2rem;
+  transition:all .3s ease
+}
+.sh-item:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+.sh-item span:first-child{font-size:1.35rem}
+.sh-price{font-family:var(--mono);font-size:.54rem;color:var(--gold)}
+.sh-btn{
+  background:var(--red);border-radius:5px;padding:.28rem;
+  font-family:var(--display);font-size:.6rem;font-weight:700;
+  color:#fff;text-align:center;letter-spacing:.05em;
+  transition:all .3s ease;cursor:pointer
+}
+.sh-btn:hover{background:#FF4A6A;transform:scale(1.03);box-shadow:0 4px 15px rgba(255,46,82,.4)}
+
+/* RANK THUMB */
+.tr{background:linear-gradient(150deg,#080C2C 0%,#102060 60%,#0A0E3E 100%)}
+.rank-ui{
+  display:flex;flex-direction:column;align-items:center;gap:.55rem;
+  position:relative;z-index:1;width:100%;padding:.9rem
+}
+.rbadge{
+  width:78px;height:78px;
+  background:linear-gradient(135deg,#4A90E2,#1E3A8A);
+  border:2px solid rgba(100,160,255,.4);
+  border-radius:50%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  box-shadow:0 0 28px rgba(74,144,226,.4);
+  animation:pulseScale 3s ease-in-out infinite
+}
+.rnum{font-family:var(--display);font-size:1.55rem;font-weight:800;color:#fff;line-height:1}
+.rlbl{font-family:var(--mono);font-size:.5rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.08em}
+.rtit{font-family:var(--display);font-size:.73rem;font-weight:700;color:#AAC4FF;text-transform:uppercase;letter-spacing:.09em}
+.rxbar{width:78%;height:5px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.rxfill{width:65%;height:100%;background:linear-gradient(90deg,#4A90E2,#9B59B6)}
+.rstars{font-size:.83rem;letter-spacing:.1em}
+
+/* LEADERBOARD THUMB */
+.tl{background:linear-gradient(150deg,#041512 0%,#083028 60%,#05181A 100%)}
+.lb-ui{position:absolute;inset:.7rem;display:flex;flex-direction:column;gap:.38rem;z-index:1}
+.lb-hdr{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  border-radius:5px;padding:.32rem .6rem;
+  font-family:var(--display);font-size:.63rem;font-weight:700;
+  color:var(--gold);letter-spacing:.08em;text-transform:uppercase;text-align:center
+}
+.lb-e{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:5px;padding:.3rem .6rem;
+  display:flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.59rem;
+  transition:all .2s ease
+}
+.lb-e:hover{background:rgba(255,255,255,.07);transform:translateX(3px)}
+.lb-e.lb1{background:rgba(255,193,7,.08);border-color:rgba(255,193,7,.2)}
+.lb-rk{color:var(--muted);min-width:.9rem;font-weight:700}
+.lb1 .lb-rk{color:var(--gold)}
+.lb-nm{flex:1;color:var(--text)}
+.lb-sc{color:var(--cyan)}
+
+.pinf{padding:1.5rem;position:relative;z-index:2}
+.ptags{display:flex;flex-wrap:wrap;gap:.38rem;margin-bottom:.875rem}
+.tag{
+  font-family:var(--mono);font-size:.67rem;font-weight:500;padding:.18rem .55rem;border-radius:4px;letter-spacing:.03em;
+  transition:all .3s ease
+}
+.tag:hover{transform:translateY(-2px)}
+.tl1{background:rgba(7,224,255,.08);color:var(--cyan);border:1px solid rgba(7,224,255,.2)}
+.tl1:hover{background:rgba(7,224,255,.15);box-shadow:0 4px 12px rgba(7,224,255,.15)}
+.tr1{background:rgba(255,46,82,.08);color:var(--red);border:1px solid rgba(255,46,82,.2)}
+.tr1:hover{background:rgba(255,46,82,.15);box-shadow:0 4px 12px rgba(255,46,82,.15)}
+.tp1{background:rgba(185,124,248,.08);color:var(--purple);border:1px solid rgba(185,124,248,.2)}
+.tp1:hover{background:rgba(185,124,248,.15);box-shadow:0 4px 12px rgba(185,124,248,.15)}
+.tg1{background:rgba(255,193,7,.08);color:var(--gold);border:1px solid rgba(255,193,7,.2)}
+.tg1:hover{background:rgba(255,193,7,.15);box-shadow:0 4px 12px rgba(255,193,7,.15)}
+.pnm{font-family:var(--display);font-size:1.1rem;font-weight:700;margin-bottom:.4rem;letter-spacing:-.01em}
+.pds{font-size:.82rem;color:var(--muted);line-height:1.62}
+
+/* ═══════════════ SERVICES ═══════════════ */
+.srv-sw{
+  border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);
+  background:linear-gradient(180deg,var(--bg) 0%,rgba(7,224,255,.018) 50%,var(--bg) 100%)
+}
+.srv-g{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.srvc{
+  background:var(--s1);border:1px solid var(--b1);border-radius:12px;
+  padding:1.85rem;transition:all .4s ease;display:flex;gap:1.25rem;
+  position:relative;overflow:hidden
+}
+.srvc::before{
+  content:'';position:absolute;top:0;left:0;width:100%;height:100%;
+  background:radial-gradient(circle at 0% 50%,rgba(7,224,255,.04),transparent 60%);
+  opacity:0;transition:opacity .4s ease;pointer-events:none
+}
+.srvc:hover{
+  border-color:rgba(7,224,255,.25);
+  box-shadow:0 0 35px rgba(7,224,255,.06),0 15px 40px rgba(0,0,0,.3);
+  transform:translateY(-4px)
+}
+.srvc:hover::before{opacity:1}
+.srv-ic{
+  width:48px;height:48px;min-width:48px;
+  background:rgba(7,224,255,.08);border:1px solid rgba(7,224,255,.18);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+  transition:all .4s ease
+}
+.srvc:hover .srv-ic{
+  background:rgba(7,224,255,.15);
+  box-shadow:0 0 20px rgba(7,224,255,.2);
+  transform:scale(1.1) rotate(-5deg)
+}
+.srv-nm{font-family:var(--display);font-weight:700;font-size:1rem;margin-bottom:.4rem;letter-spacing:-.01em}
+.srv-ds{font-size:.82rem;color:var(--muted);line-height:1.65}
+
+/* ═══════════════ PRICING ═══════════════ */
+.price-sw{border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);
+  background:linear-gradient(180deg,var(--bg) 0%,var(--red-d) 40%,var(--cyan-d) 60%,var(--bg) 100%)
+}
+.price-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.price-c{
+  background:var(--s1);border:1px solid var(--b1);border-radius:14px;
+  padding:2rem 1.75rem;transition:all .4s ease;position:relative;overflow:hidden;text-align:center
+}
+.price-c::before{
+  content:'';position:absolute;top:0;left:0;width:100%;height:100%;
+  background:radial-gradient(circle at 50% 0%,rgba(255,46,82,.05),transparent 60%);
+  opacity:0;transition:opacity .4s ease;pointer-events:none
+}
+.price-c:hover{
+  border-color:var(--b2);transform:translateY(-6px);
+  box-shadow:0 24px 48px rgba(0,0,0,.35),0 0 40px rgba(255,46,82,.06)
+}
+.price-c:hover::before{opacity:1}
+.price-c.popular{
+  border-color:rgba(255,46,82,0.4);
+  box-shadow:0 0 40px rgba(255,46,82,.08);
+  animation:borderGlow 3s ease-in-out infinite
+}
+.pop-badge{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  background:linear-gradient(90deg,var(--red),#FF6A85);
+  color:#fff;font-size:.6rem;font-weight:700;
+  padding:.25rem 1rem;border-radius:0 0 8px 8px;letter-spacing:.08em;text-transform:uppercase;
+  animation:glowPulse 3s ease-in-out infinite
+}
+.price-icon{font-size:2.8rem;margin-bottom:1rem;display:block;transition:transform .4s ease}
+.price-c:hover .price-icon{transform:scale(1.15)}
+.price-nm{font-family:var(--display);font-weight:700;font-size:1.15rem;margin-bottom:.3rem;letter-spacing:-.01em}
+.price-desc{font-size:.78rem;color:var(--muted);margin-bottom:1.25rem;line-height:1.5}
+.price-tag{
+  font-family:var(--display);font-size:2.2rem;font-weight:800;color:var(--red);display:block;margin-bottom:.15rem;
+  background:linear-gradient(120deg,var(--red),#FF6A85);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+}
+.price-tag span{font-size:.9rem;color:var(--muted);font-weight:500}
+.price-note{font-size:.72rem;color:var(--dim);margin-bottom:1.25rem}
+.price-ftr{border-top:1px solid var(--b1);padding-top:1rem;text-align:left;display:flex;flex-direction:column;gap:.55rem}
+.price-ftr li{list-style:none;display:flex;align-items:flex-start;gap:.55rem;font-size:.8rem;color:var(--muted)}
+.price-ftr li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;font-size:.85rem}
+
+/* ═══════════════ CONTACT ═══════════════ */
+.con-sw{border-top:1px solid var(--b1)}
+.cbox{
+  background:var(--s1);border:1px solid var(--b1);border-radius:20px;
+  padding:5rem 3rem;text-align:center;position:relative;overflow:hidden;margin-top:3rem;
+  animation:borderGlow 5s ease-in-out infinite;
+  transition:all .4s ease
+}
+.cbox:hover{
+  box-shadow:0 30px 60px rgba(0,0,0,.4),0 0 50px rgba(255,46,82,.08);
+  transform:translateY(-5px)
+}
+.cglow{
+  position:absolute;width:600px;height:280px;
+  background:radial-gradient(ellipse,rgba(255,46,82,.1) 0%,transparent 70%);
+  top:-80px;left:50%;transform:translateX(-50%);pointer-events:none;
+  animation:glowPulse 4s ease-in-out infinite
+}
+.con-h2{
+  font-family:var(--display);font-size:clamp(1.9rem,3.5vw,3rem);font-weight:800;letter-spacing:-.03em;margin-bottom:.9rem;position:relative;
+  background:linear-gradient(120deg,var(--text),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+}
+.con-p{color:var(--muted);font-size:1rem;line-height:1.75;max-width:470px;margin:0 auto 2.4rem;position:relative}
+.dcbtn{
+  display:inline-flex;align-items:center;gap:.8rem;
+  background:linear-gradient(135deg,#5865F2,#4752C4);
+  color:#fff;
+  padding:1rem 2.5rem;border-radius:10px;
+  font-weight:700;font-size:1rem;text-decoration:none;
+  transition:all .3s ease;
+  box-shadow:0 8px 40px rgba(88,101,242,.32);position:relative;
+  overflow:hidden
+}
+.dcbtn::before{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);
+  transition:left .5s ease
+}
+.dcbtn:hover{
+  background:linear-gradient(135deg,#4752C4,#3a45a8);
+  transform:translateY(-4px);
+  box-shadow:0 16px 60px rgba(88,101,242,.5),0 0 30px rgba(88,101,242,.3)
+}
+.dcbtn:hover::before{left:100%}
+.dcbtn svg{width:24px;height:24px;transition:transform .3s ease}
+.dcbtn:hover svg{transform:rotate(-10deg) scale(1.1)}
+.csep{display:flex;align-items:center;gap:.875rem;max-width:180px;margin:2rem auto;color:var(--dim);font-size:.8rem}
+.csep::before,.csep::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--b1),var(--red),var(--b1))}
+.cuser{font-family:var(--mono);font-size:.875rem;color:var(--muted)}
+.cuser strong{
+  color:var(--cyan);
+  background:linear-gradient(120deg,var(--cyan),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+}
+
+/* ═══════════════ FOOTER ═══════════════ */
+footer{
+  border-top:1px solid var(--b1);
+  padding:1.6rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  position:relative;overflow:hidden
+}
+.fl{font-size:.8rem;color:var(--dim)}
+.fl strong{
+  color:var(--muted);
+  background:linear-gradient(120deg,var(--red),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+}
+.fr{font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+.fr span{
+  color:var(--red);
+  animation:particleGlow 3s ease-in-out infinite
+}
+
+/* ═══════════════ SCROLL REVEAL ═══════════════ */
+[data-r]{
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)
+}
+[data-r].vis{opacity:1;transform:translateY(0)}
+[data-r][data-d="1"]{transition-delay:.1s}
+[data-r][data-d="2"]{transition-delay:.2s}
+[data-r][data-d="3"]{transition-delay:.3s}
+[data-r][data-d="4"]{transition-delay:.4s}
+[data-r][data-d="5"]{transition-delay:.5s}
+[data-r][data-d="6"]{transition-delay:.6s}
+
+/* ═══════════════ PARALLAX FLOATING DECORATIONS ═══════════════ */
+.float-deco{
+  position:absolute;border-radius:50%;
+  pointer-events:none;z-index:0;
+  filter:blur(80px);
+  opacity:0.04
+}
+
+/* ═══════════════ MOUSE GLOW FOLLOW ═══════════════ */
+.mouse-glow{
+  position:fixed;width:300px;height:300px;border-radius:50%;
+  pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(255,46,82,.06) 0%,transparent 70%);
+  transform:translate(-50%,-50%);
+  transition:left .15s ease,top .15s ease
+}
+
+/* ═══════════════ RESPONSIVE ═══════════════ */
+@media(max-width:1100px){
+  .skills-g{grid-template-columns:repeat(2,1fr)}
+  .proj-g{grid-template-columns:repeat(2,1fr)}
+  .proj-g .pcard:nth-child(3){grid-column:1/-1;max-width:480px;margin:0 auto}
+  .tier-g{grid-template-columns:1fr 1fr}
+  .tier-g .tier-c:nth-child(3){grid-column:1/-1;max-width:400px;margin:0 auto}
+  .price-g{grid-template-columns:1fr 1fr}
+  .price-g .price-c:nth-child(3){grid-column:1/-1;max-width:400px;margin:0 auto}
+}
+@media(max-width:768px){
+  nav{padding:0 1.5rem}
+  nav ul{display:none}
+  .hero-wrap{grid-template-columns:1fr;gap:2.5rem;padding:5rem 1.5rem 2.5rem}
+  .si{padding:4rem 1.5rem}
+  .about-g{grid-template-columns:1fr;gap:2.5rem}
+  .acard{max-height:300px}
+  .skills-g{grid-template-columns:1fr}
+  .proj-g{grid-template-columns:1fr}
+  .proj-g .pcard:nth-child(3){grid-column:auto;max-width:100%}
+  .srv-g{grid-template-columns:1fr}
+  .tier-g{grid-template-columns:1fr}
+  .tier-g .tier-c:nth-child(3){grid-column:auto;max-width:100%}
+  .price-g{grid-template-columns:1fr}
+  .price-g .price-c:nth-child(3){grid-column:auto;max-width:100%}
+  .cbox{padding:3rem 1.5rem}
+  footer{flex-direction:column;gap:.5rem;text-align:center;padding:1.5rem}
+  .hero-h1{font-size:2.6rem}
+}
+
+/* ═══════════════ LOADING SCREEN ═══════════════ */
+.loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:1rem;
+  transition:opacity .6s ease,visibility .6s ease
+}
+.loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-text{
+  font-family:var(--display);font-size:1.5rem;font-weight:800;
+  background:linear-gradient(120deg,var(--red),var(--cyan),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  background-size:200% 200%;
+  animation:gradientMove 3s ease infinite
+}
+.loader-bar{
+  width:120px;height:3px;background:var(--b1);border-radius:2px;overflow:hidden
+}
+.loader-fill{
+  width:0;height:100%;
+  background:linear-gradient(90deg,var(--red),var(--cyan));
+  border-radius:2px;
+  animation:loadFill 1.5s ease forwards
+}
+@keyframes loadFill{
+  0%{width:0}
+  100%{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div class="loader" id="loader">
+  <div class="loader-text">mystic_moo</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- MOUSE GLOW -->
+<div class="mouse-glow" id="mouseGlow"></div>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav id="nav">
+  <a class="nav-brand" href="#hero"><b>mystic_moo</b></a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#tiers">Expertise</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact" class="nav-cta">Discord &rarr;</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section id="hero">
+  <canvas id="hc"></canvas>
+  <div class="hgrid"></div>
+  <div class="hvign"></div>
+  <div class="hero-wrap">
+    <div>
+      <div class="hbadge"><span class="pdot"></span>Available for commissions</div>
+      <h1 class="hero-h1">
+        Roblox Scripter<br>
+        Specialized in<br>
+        <span class="grd">Lua&thinsp;/&thinsp;Luau</span>
+      </h1>
+      <p class="hero-p">I turn ideas into complete game systems. Unique mechanics, polished interfaces, and clean code — making your Roblox game stand out from the rest.</p>
+      <div class="hbtns">
+        <a href="#projects" class="btn-r">⚡ View Projects</a>
+        <a href="#contact" class="btn-gh">💬 Hire Me</a>
+      </div>
+    </div>
+    <div>
+      <div class="term">
+        <div class="th">
+          <span class="td tdr"></span>
+          <span class="td tdy"></span>
+          <span class="td tdg"></span>
+          <span class="ttl">CombatSystem.lua — Roblox Studio</span>
+        </div>
+        <div class="tb" id="tb"><span class="cur" id="tc"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ ABOUT ═══════════════════ -->
+<div class="sw about-sw" id="about">
+  <div class="si">
+    <div class="about-g">
+      <div class="about-vis" data-r>
+        <div class="acard">
+          <div class="av-em">🎮</div>
+          <div class="av-nm">mystic_moo</div>
+          <div class="av-rl">Lua / Luau Scripter</div>
+        </div>
+        <div class="av-deco">
+          <span class="av-deco-ic">✅</span>
+          <div class="av-deco-t">
+            <span class="av-deco-l">Status</span>
+            <span class="av-deco-v">Available</span>
+          </div>
+        </div>
+      </div>
+      <div class="at" data-r data-d="2">
+        <div class="sh">
+          <span class="ey">-- about.lua</span>
+          <h2 class="s2t">Passionate About<br>Roblox & Code</h2>
+        </div>
+        <p>Hey! I'm <strong>mystic_moo</strong>, a dedicated Roblox Scripter with deep knowledge in Lua/Luau development. I build complete game systems from the ground up — from basic interactions to complex MMORPG combat mechanics.</p>
+        <p>I care about writing <strong>clean, organized code</strong> that's easy to read and work with. I keep everything structured so future changes, fixes, or additions don't turn into headaches later on.</p>
+        <p>My expertise spans <strong>data saving, combat systems, advanced movement, engagement mechanics, round systems, and full gameplay loops</strong>. If you can dream it, I can script it.</p>
+        <div class="astats">
+          <div class="sbox">
+            <span class="snum" data-count="50">0</span>
+            <span class="slbl">Systems Built</span>
+          </div>
+          <div class="sbox">
+            <span class="snum">∞</span>
+            <span class="slbl">Learning</span>
+          </div>
+          <div class="sbox">
+            <span class="snum" data-count="100">0</span>
+            <span class="slbl">Dedication %</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SKILLS ═══════════════════ -->
+<div class="sw skills-sw" id="skills">
+  <div class="si">
+    <div class="sh" data-r>
+      <span class="ey">-- skills.lua</span>
+      <h2 class="s2t">Stack & Technologies</h2>
+      <p class="ssub">The tools and languages I use to create unique experiences on Roblox.</p>
+    </div>
+    <div class="skills-g">
+      <div class="skc" data-r data-d="1">
+        <span class="sk-ic">🌙</span>
+        <div class="sk-nm">Lua / Luau</div>
+        <div class="sk-ds">Primary Roblox scripting language. Expressive syntax with optional static typing via Luau for more robust, production-ready code.</div>
+        <div class="sk-bw"><div class="sk-b"><div class="sk-f" data-w="95"></div></div><span class="sk-p">95%</span></div>
+      </div>
+      <div class="skc" data-r data-d="2">
+        <span class="sk-ic">🏗️</span>
+        <div class="sk-nm">Roblox Studio</div>
+        <div class="sk-ds">Full development environment. World creation, scripting, GUIs, debugging, publishing, and the entire Roblox ecosystem.</div>
+        <div class="sk-bw"><div class="sk-b"><div class="sk-f" data-w="92"></div></div><span class="sk-p">92%</span></div>
+      </div>
+      <div class="skc" data-r data-d="3">
+        <span class="sk-ic">🧱</span>
+        <div class="sk-nm">OOP in Luau</div>
+        <div class="sk-ds">Object-oriented programming with Metatables and ModuleScripts. Modular, reusable, and scalable architecture.</div>
+        <div class="sk-bw"><div class="sk-b"><div class="sk-f" data-w="90"></div></div><span class="sk-p">90%</span></div>
+      </div>
+      <div class="skc" data-r data-d="1">
+        <span class="sk-ic">📡</span>
+        <div class="sk-nm">RemoteEvents / Remotes</div>
+        <div class="sk-ds">Secure client-server communication. Building robust systems without exploits or vulnerabilities.</div>
+        <div class="sk-bw"><div class="sk-b"><div class="sk-f" data-w="88"></div></div><span class="sk-p">88%</span></div>
+      </div>
+      <div class="skc" data-r data-d="2">
+        <span class="sk-ic">💾</span>
+        <div class="sk-nm">DataStore & ProfileService</div>
+        <div class="sk-ds">Robust player data persistence with safe session handling, auto-retries, and zero data loss.</div>
+        <div class="sk-bw"><div class="sk-b"><div class="sk-f" data-w="90"></div></div><span class="sk-p">90%</span></div>
+      </div>
+      <div class="skc" data-r data-d="3">
+        <span class="sk-ic">🎨</span>
+        <div class="sk-nm">GUI Scripting</div>
+        <div class="sk-ds">Custom interfaces with TweenService, smooth animations, and immersive visual feedback for players.</div>
+        <div class="sk-bw"><div class="sk-b"><div class="sk-f" data-w="85"></div></div><span class="sk-p">85%</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SKILL TIERS ═══════════════════ -->
+<div class="sw tier-sw" id="tiers">
+  <div class="si">
+    <div class="sh" data-r>
+      <span class="ey">-- expertise.lua</span>
+      <h2 class="s2t">What I Can Build</h2>
+      <p class="ssub">My capabilities organized by complexity level — from foundational systems to full-featured games.</p>
+    </div>
+    <div class="tier-g">
+      <div class="tier-c tier-bg" data-r data-d="1">
+        <div class="tier-hdr">
+          <div class="tier-icon">🌱</div>
+          <div><div class="tier-tit">Foundation Systems</div><div class="tier-sub">Core building blocks</div></div>
+        </div>
+        <ul class="tier-list">
+          <li>Buttons, doors, tools, prompts & basic interactions</li>
+          <li>Shops, rewards, leaderstats & admin commands</li>
+          <li>Basic UI systems & custom UI controllers</li>
+          <li>Inventory systems</li>
+          <li>Quest systems</li>
+          <li>Round systems</li>
+          <li>Weapon systems</li>
+          <li>Pet systems</li>
+          <li>Placement / building systems</li>
+          <li>Data saving systems</li>
+          <li>Matchmaking logic</li>
+          <li><strong>Full gameplay loops</strong></li>
+        </ul>
+      </div>
+      <div class="tier-c tier-bi" data-r data-d="2">
+        <div class="tier-hdr">
+          <div class="tier-icon">⚔️</div>
+          <div><div class="tier-tit">Complex & Backend</div><div class="tier-sub">Advanced mechanics</div></div>
+        </div>
+        <ul class="tier-list">
+          <li>Combat systems & MMORPG frameworks</li>
+          <li>Bosses & advanced NPC AI</li>
+          <li>Gun systems with recoil & ballistics</li>
+          <li>Advanced inventories & item management</li>
+          <li>Abilities, skills & cooldown systems</li>
+          <li><strong>Full games</strong> & complete development procedures</li>
+        </ul>
+      </div>
+      <div class="tier-c tier-ad" data-r data-d="3">
+        <div class="tier-hdr">
+          <div class="tier-icon">🔥</div>
+          <div><div class="tier-tit">Specialized Systems</div><div class="tier-sub">Deep expertise areas</div></div>
+        </div>
+        <ul class="tier-list">
+          <li><strong>Data saving</strong> — DataStore & ProfileStore setups, safe session handling</li>
+          <li><strong>In-depth combat</strong> — Abilities, combos, cooldowns, hit detection, modular setups</li>
+          <li><strong>Advanced movement</strong> — Vehicles, dashing, flight, momentum-based, camera-aligned</li>
+          <li><strong>Engagement mechanics</strong> — Daily rewards, currencies, progression, leaderboards, streaks, timers</li>
+          <li><strong>Round systems</strong> — Intermissions, map voting, win conditions, player tracking, rewards</li>
+          <li><strong>General gameplay</strong> — Inventories, UI logic, bug fixing, refactoring, performance cleanup</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PROJECTS ═══════════════════ -->
+<div class="sw proj-sw" id="projects">
+  <div class="si">
+    <div class="sh" data-r>
+      <span class="ey">-- projects.lua</span>
+      <h2 class="s2t">Featured Projects</h2>
+      <p class="ssub">Systems I've built as part of my portfolio and professional work as a Roblox Scripter.</p>
+    </div>
+    <div class="proj-g">
+
+      <!-- SHOP -->
+      <div class="pcard" data-r data-d="1">
+        <div class="pthumb ts">
+          <div class="shop-ui">
+            <div class="sh-hdr">🛒 Shop <span class="sh-coins">💰 1,200</span></div>
+            <div class="sh-items">
+              <div class="sh-item"><span>⚔️</span><span class="sh-price">🪙 500</span></div>
+              <div class="sh-item"><span>🛡️</span><span class="sh-price">🪙 750</span></div>
+              <div class="sh-item"><span>🪄</span><span class="sh-price">🪙 900</span></div>
+            </div>
+            <div class="sh-btn">▶ BUY ITEM</div>
+          </div>
+        </div>
+        <div class="pinf">
+          <div class="ptags">
+            <span class="tag tl1">Lua</span>
+            <span class="tag tr1">DataStore</span>
+            <span class="tag tp1">OOP</span>
+          </div>
+          <div class="pnm">Shop System</div>
+          <div class="pds">Complete in-game shop with currencies, persistent inventory via DataStore, and dynamic GUI. Supports multiple items and categories.</div>
+        </div>
+      </div>
+
+      <!-- RANK -->
+      <div class="pcard" data-r data-d="2">
+        <div class="pthumb tr">
+          <div class="rank-ui">
+            <div class="rbadge">
+              <span class="rnum">15</span>
+              <span class="rlbl">LEVEL</span>
+            </div>
+            <div class="rtit">⚔️ Elite Warrior</div>
+            <div class="rxbar"><div class="rxfill"></div></div>
+            <div class="rstars">⭐⭐⭐⭐☆</div>
+          </div>
+        </div>
+        <div class="pinf">
+          <div class="ptags">
+            <span class="tag tl1">Lua</span>
+            <span class="tag tr1">Leaderstats</span>
+            <span class="tag tp1">OOP</span>
+          </div>
+          <div class="pnm">Rank System</div>
+          <div class="pds">Progression with XP, levels, and unlockable titles. Level-up animations with TweenService and automatic DataStore saving.</div>
+        </div>
+      </div>
+
+      <!-- LEADERBOARD -->
+      <div class="pcard" data-r data-d="3">
+        <div class="pthumb tl">
+          <div class="lb-ui">
+            <div class="lb-hdr">🏆 TOP PLAYERS</div>
+            <div class="lb-e lb1"><span class="lb-rk">🥇</span><span class="lb-nm">PlayerABC</span><span class="lb-sc">12,450</span></div>
+            <div class="lb-e"><span class="lb-rk">#2</span><span class="lb-nm">Gamer456</span><span class="lb-sc">9,820</span></div>
+            <div class="lb-e"><span class="lb-rk">#3</span><span class="lb-nm">XxxPro999</span><span class="lb-sc">7,200</span></div>
+            <div class="lb-e"><span class="lb-rk">#4</span><span class="lb-nm">NoobSlayer</span><span class="lb-sc">5,100</span></div>
+          </div>
+        </div>
+        <div class="pinf">
+          <div class="ptags">
+            <span class="tag tl1">Lua</span>
+            <span class="tag tg1">GUI</span>
+            <span class="tag tr1">DataStore</span>
+          </div>
+          <div class="pnm">Global Leaderboard</div>
+          <div class="pds">Custom leaderboard with real-time global ranking, entry animations, multiple category support, and auto-refresh.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SERVICES ═══════════════════ -->
+<div class="sw srv-sw" id="services">
+  <div class="si">
+    <div class="sh" data-r>
+      <span class="ey">-- services.lua</span>
+      <h2 class="s2t">What I Offer</h2>
+      <p class="ssub">Scripting services to take your Roblox game to the next level.</p>
+    </div>
+    <div class="srv-g">
+      <div class="srvc" data-r data-d="1">
+        <div class="srv-ic">⚙️</div>
+        <div>
+          <div class="srv-nm">Gameplay Systems</div>
+          <div class="srv-ds">Unique mechanics: combat, inventory, crafting, special abilities, timers, and more to make your game addictive and distinct.</div>
+        </div>
+      </div>
+      <div class="srvc" data-r data-d="2">
+        <div class="srv-ic">🎨</div>
+        <div>
+          <div class="srv-nm">Custom GUI Interfaces</div>
+          <div class="srv-ds">Intuitive, attractive UIs with smooth TweenService animations, visual feedback, and responsiveness across screen sizes.</div>
+        </div>
+      </div>
+      <div class="srvc" data-r data-d="3">
+        <div class="srv-ic">💾</div>
+        <div>
+          <div class="srv-nm">Data Systems</div>
+          <div class="srv-ds">Robust, secure DataStores for saving player progress — preventing data loss with automatic retry mechanisms.</div>
+        </div>
+      </div>
+      <div class="srvc" data-r data-d="4">
+        <div class="srv-ic">🐛</div>
+        <div>
+          <div class="srv-nm">Debug & Optimization</div>
+          <div class="srv-ds">Analysis of existing scripts to find bugs, memory leaks, and performance bottlenecks — your game running smoother and safer.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PRICING ═══════════════════ -->
+<div class="sw price-sw" id="pricing">
+  <div class="si">
+    <div class="sh" data-r>
+      <span class="ey">-- pricing.lua</span>
+      <h2 class="s2t">Commission Pricing</h2>
+      <p class="ssub">Transparent pricing based on system complexity. I only accept Robux as payment for now.</p>
+    </div>
+    <div class="price-g">
+      <div class="price-c" data-r data-d="1">
+        <span class="price-icon">🧩</span>
+        <div class="price-nm">Basic System</div>
+        <div class="price-desc">Simple interactions, UI elements, or small features</div>
+        <span class="price-tag">1K <span>Robux</span></span>
+        <div class="price-note">Starting price</div>
+        <ul class="price-ftr">
+          <li>Buttons, doors, tools</li>
+          <li>Basic UI panels</li>
+          <li>Simple data saving</li>
+          <li>1 revision included</li>
+          <li>Delivery: 1-3 days</li>
+        </ul>
+      </div>
+      <div class="price-c popular" data-r data-d="2">
+        <div class="pop-badge">Most Popular</div>
+        <span class="price-icon">⚔️</span>
+        <div class="price-nm">Advanced System</div>
+        <div class="price-desc">Full gameplay systems, combat, inventories</div>
+        <span class="price-tag">15K <span>Robux</span></span>
+        <div class="price-note">Mid-range projects</div>
+        <ul class="price-ftr">
+          <li>Combat / gun systems</li>
+          <li>Inventory & abilities</li>
+          <li>Quest & round systems</li>
+          <li>2 revisions included</li>
+          <li>Delivery: 3-7 days</li>
+        </ul>
+      </div>
+      <div class="price-c" data-r data-d="3">
+        <span class="price-icon">🎮</span>
+        <div class="price-nm">Full Game</div>
+        <div class="price-desc">Complete games with multiple systems</div>
+        <span class="price-tag">60K <span>Robux</span></span>
+        <div class="price-note">Maximum complexity</div>
+        <ul class="price-ftr">
+          <li>Full MMORPG systems</li>
+          <li>Boss AI & NPCs</li>
+          <li>Backend & matchmaking</li>
+          <li>3 revisions included</li>
+          <li>Delivery: 1-3 weeks</li>
+        </ul>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;color:var(--muted);font-size:.92rem" data-r>
+      💡 <strong style="color:var(--text)">Pricing is flexible</strong> — final cost depends on project complexity. Contact me on Discord for a custom quote.
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ CONTACT ═══════════════════ -->
+<div class="sw con-sw" id="contact">
+  <div class="si">
+    <div class="sh" data-r>
+      <span class="ey">-- contact.lua</span>
+      <h2 class="s2t">Let's Build Something Amazing?</h2>
+      <p class="ssub">Got a project in mind? Hit me up on Discord and let's talk!</p>
+    </div>
+    <div class="cbox" data-r data-d="2">
+      <div class="cglow"></div>
+      <h2 class="con-h2">Ready to Collaborate 🚀</h2>
+      <p class="con-p">I'm available for freelance projects, collaborations, and team opportunities in Roblox development. I respond fast!</p>
+      <a href="https://discord.com/users/990951903066193930" target="_blank" rel="noopener noreferrer" class="dcbtn" id="dcBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.102 18.079.114 18.1.132 18.114a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/>
+        </svg>
+        Message on Discord
+      </a>
+      <div class="csep">or</div>
+      <div class="cuser" id="dcUser">Discord: <strong>mystic_moo</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div class="fl">Made with <span style="color:var(--red)">♥</span> by <strong>mystic_moo</strong> — Roblox Lua/Luau Scripter</div>
+  <div class="fr"><span>-- return portfolio</span></div>
+</footer>
+
+<script>
+/* ═══════════════════ LOADING SCREEN ═══════════════════ */
+window.addEventListener('load',function(){
+  setTimeout(function(){
+    document.getElementById('loader').classList.add('done');
+  },1800);
+});
+
+/* ═══════════════════ MOUSE GLOW FOLLOW ═══════════════════ */
+const mouseGlow=document.getElementById('mouseGlow');
+document.addEventListener('mousemove',function(e){
+  mouseGlow.style.left=e.clientX+'px';
+  mouseGlow.style.top=e.clientY+'px';
+});
+
+/* ═══════════════════ ENHANCED CANVAS PARTICLES ═══════════════════ */
+const cvs=document.getElementById('hc'),cx=cvs.getContext('2d');
+function rsz(){cvs.width=window.innerWidth;cvs.height=window.innerHeight}
+rsz();window.addEventListener('resize',rsz);
+
+let mx=-1,my=-1;
+document.addEventListener('mousemove',function(e){
+  mx=e.clientX;my=e.clientY;
+});
+
+const cols=['rgba(255,46,82,.13)','rgba(7,224,255,.09)','rgba(185,124,248,.08)','rgba(255,255,255,.04)'];
+const pts=Array.from({length:80},()=>({
+  x:Math.random()*window.innerWidth,
+  y:Math.random()*window.innerHeight,
+  sz:Math.random()*5+2,
+  vx:(Math.random()-.5)*.28,
+  vy:-(Math.random()*.38+.14),
+  col:cols[Math.floor(Math.random()*cols.length)],
+  rot:Math.random()*Math.PI*2,
+  rv:(Math.random()-.5)*.014,
+  op:Math.random()*.5+.3,
+  pulse:Math.random()*Math.PI
+}));
+
+(function tick(){
+  cx.clearRect(0,0,cvs.width,cvs.height);
+  pts.forEach((p,i)=>{
+    p.pulse+=.02;
+    const glowSize=p.sz+Math.sin(p.pulse)*1.5;
+    
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);
+    cx.globalAlpha=p.op;cx.fillStyle=p.col;
+    
+    // Glow effect for larger particles
+    if(p.sz>4){
+      cx.shadowColor=p.col.replace(/[\d.]+\)$/, '0.3)');
+      cx.shadowBlur=10;
+    }
+    
+    cx.fillRect(-glowSize/2,-glowSize/2,glowSize,glowSize);cx.restore();
+    
+    // Mouse interaction - particles move away from mouse
+    if(mx>0&&my>0){
+      const dx=p.x-mx,dy=p.y-my,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<150){
+        const f=(150-d)/150;
+        p.vx+=(dx/d)*f*.3;
+        p.vy+=(dy/d)*f*.3;
+      }
+    }
+    
+    p.x+=p.vx;p.y+=p.vy;p.rot+=p.rv;
+    
+    // Dampen velocity
+    p.vx*=.995;p.vy*=.995;
+    
+    if(p.y<-15){p.y=cvs.height+15;p.x=Math.random()*cvs.width}
+    if(p.x<-15)p.x=cvs.width+15;
+    if(p.x>cvs.width+15)p.x=-15;
+  });
+  
+  // Draw connecting lines between close particles
+  for(let i=0;i<pts.length;i++){
+    for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){
+        cx.beginPath();
+        cx.moveTo(pts[i].x,pts[i].y);
+        cx.lineTo(pts[j].x,pts[j].y);
+        cx.strokeStyle='rgba(255,46,82,'+((120-d)/120)*.06+')';
+        cx.lineWidth=.5;
+        cx.stroke();
+      }
+    }
+  }
+  
+  requestAnimationFrame(tick);
+})();
+
+/* ═══════════════════ TERMINAL TYPEWRITER ═══════════════════ */
+const lines=[
+  {h:'<span class="cc">-- CombatSystem.lua | Modular Combat Framework</span>'},
+  {h:'<span class="ck">local</span> <span class="cv">ReplicatedStorage</span> = game:<span class="cf">GetService</span>(<span class="cs">"ReplicatedStorage"</span>)'},
+  {h:'<span class="ck">local</span> <span class="cv">Players</span> = game:<span class="cf">GetService</span>(<span class="cs">"Players"</span>)'},
+  {h:''},
+  {h:'<span class="ck">local</span> <span class="cv">CombatModule</span> = <span class="cf">require</span>(<span class="cv">ReplicatedStorage</span>.Modules.Combat)'},
+  {h:'<span class="ck">local</span> <span class="cv">AbilityHandler</span> = <span class="cf">require</span>(<span class="cv">ReplicatedStorage</span>.Modules.Abilities)'},
+  {h:''},
+  {h:'<span class="ck">function</span> <span class="cv">CombatModule</span>:<span class="cf">Attack</span>(<span class="cv">target</span>, <span class="cv">ability</span>)'},
+  {h:'    <span class="ck">local</span> <span class="cv">hitData</span> = <span class="cv">self</span>:<span class="cf">GetHitbox</span>(<span class="cv">target</span>)'},
+  {h:'    <span class="ck">if</span> <span class="cv">hitData</span>.valid <span class="ck">then</span>'},
+  {h:'        <span class="cv">self</span>:<span class="cf">ApplyDamage</span>(<span class="cv">target</span>, <span class="cv">ability</span>.damage)'},
+  {h:'        <span class="cv">AbilityHandler</span>:<span class="cf">TriggerCombo</span>(<span class="cv">self</span>.player, <span class="cv">ability</span>.id)'},
+  {h:'        <span class="ck">return</span> <span class="cn">true</span>'},
+  {h:'    <span class="ck">end</span>'},
+  {h:'    <span class="ck">return</span> <span class="cn">false</span>'},
+  {h:'<span class="ck">end</span>'},
+  {h:''},
+  {h:'<span class="ck">return</span> <span class="cv">CombatModule</span>'},
+];
+const tb=document.getElementById('tb'),tc=document.getElementById('tc');
+let li=0;
+function addLine(){
+  if(li>=lines.length){
+    setTimeout(()=>{tb.innerHTML='';tb.appendChild(tc);li=0;setTimeout(addLine,800)},3200);
+    return;
+  }
+  const el=document.createElement('span');
+  el.className='cl';el.innerHTML=lines[li].h;
+  tb.insertBefore(el,tc);li++;
+  const d=lines[li-1].h===''?75:130+Math.random()*70;
+  setTimeout(addLine,d);
+}
+setTimeout(addLine,700);
+
+/* ═══════════════════ SCROLL REVEAL ═══════════════════ */
+const ro=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})
+},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('[data-r]').forEach(e=>ro.observe(e));
+
+/* ═══════════════════ SKILL BARS ═══════════════════ */
+const sfo=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const f=e.target;
+      setTimeout(()=>{f.style.width=f.dataset.w+'%'},250);
+      sfo.unobserve(f);
+    }
+  })
+},{threshold:.4});
+document.querySelectorAll('.sk-f').forEach(f=>sfo.observe(f));
+
+/* ═══════════════════ COUNTER ANIMATION ═══════════════════ */
+const cfo=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const target=parseInt(el.dataset.count);
+      if(!target)return;
+      let current=0;
+      const step=Math.max(1,Math.floor(target/40));
+      const timer=setInterval(()=>{
+        current+=step;
+        if(current>=target){
+          current=target;
+          clearInterval(timer);
+        }
+        el.textContent=current+(el.dataset.count==='100'?'%':'+');
+      },30);
+      cfo.unobserve(el);
+    }
+  })
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cfo.observe(el));
+
+/* ═══════════════════ NAV SCROLL ═══════════════════ */
+const nv=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nv.style.background=window.scrollY>60?'rgba(7,8,15,.96)':'rgba(7,8,15,.75)';
+});
+
+/* ═══════════════════ PARALLAX ON SCROLL ═══════════════════ */
+window.addEventListener('scroll',()=>{
+  const scrolled=window.scrollY;
+  const term=document.querySelector('.term');
+  if(term){
+    term.style.transform='translateY('+scrolled*.04+'px)';
+  }
+});
+</script>
+</body>
+</html>
